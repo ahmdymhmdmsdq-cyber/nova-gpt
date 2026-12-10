@@ -98,9 +98,26 @@ h1 span{background:linear-gradient(90deg,#51dfff,#398aff);
  background:var(--panel);border:1px solid #2a4c72;border-radius:19px;
  padding:11px;box-shadow:var(--shadow)}
 .composer:focus-within{border-color:var(--cyan);box-shadow:0 0 25px #168dff20}
-textarea{flex:1;min-height:32px;max-height:150px;resize:none;
- background:transparent;border:0;outline:0;color:var(--text);
- padding:6px;font-size:13px;line-height:1.8}
+textarea{
+ flex:1;
+ width:100%;
+ min-width:0;
+ min-height:32px;
+ max-height:150px;
+ resize:none;
+ direction:rtl;
+ text-align:right;
+ white-space:pre-wrap;
+ overflow-wrap:break-word;
+ word-break:normal;
+ background:transparent;
+ border:0;
+ outline:0;
+ color:var(--text);
+ padding:6px;
+ font-size:13px;
+ line-height:1.8;
+}
 textarea::placeholder{color:#7188a5}
 .send{width:42px;height:42px;border:0;border-radius:13px;
  background:linear-gradient(135deg,#55dfff,#2787ff);
