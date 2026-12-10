@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>Nova GPT — دستیار هوشمند</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#070b14;--panel:#0c1422;--panel2:#101d30;--line:#1b2a40;--text:#edf5ff;--muted:#8ea2bd;--blue:#258cff;--cyan:#50dfff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 55% -15%,#102b50 0,transparent 42%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+button,textarea{font:inherit}.layout{display:flex;min-height:100vh}.side{width:265px;background:#080f1c;border-left:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 5px 26px}.mark{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#1769db,#53e0ff);display:grid;place-items:center;font-size:27px;font-weight:800;box-shadow:0 0 28px #168dff55}.brand b{font-size:18px}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.new{width:100%;padding:12px;border:1px solid #2464a2;background:#102744;color:#eaf7ff;border-radius:12px;text-align:right;cursor:pointer}.new:hover{border-color:var(--cyan)}
+.side-label{font-size:11px;color:#6f85a2;margin:25px 7px 9px}.side-note{font-size:11px;color:var(--muted);line-height:2;padding:0 7px}.spacer{flex:1}.privacy{border-top:1px solid var(--line);padding:15px 6px 0;color:#9bb0ca;font-size:11px;line-height:1.9}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}.top{height:66px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px}.top strong{font-size:14px}.model{font-size:11px;border:1px solid var(--line);background:#0e1a2b;border-radius:30px;padding:7px 12px;color:#c7dcf5}.green{display:inline-block;width:7px;height:7px;background:#37d99c;border-radius:50%;margin-left:6px;box-shadow:0 0 9px #37d99c}
+.chat{width:min(880px,100%);margin:auto;flex:1;padding:28px 25px 20px;display:flex;flex-direction:column}.welcome{margin:auto;text-align:center;padding:30px 8px 50px}.orb{width:83px;height:83px;border-radius:27px;margin:0 auto 24px;display:grid;place-items:center;background:linear-gradient(145deg,#0b438d,#10233f);border:1px solid #3bceff88;box-shadow:0 0 45px #168dff33,inset 0 0 25px #168dff22;font-size:44px;font-weight:800;color:#79eaff;text-shadow:0 0 22px #1c9dff}.eyebrow{color:var(--cyan);font-size:11px;margin:0 0 8px}.welcome h1{font-size:clamp(25px,4vw,38px);margin:0 0 10px}.welcome h1 span{color:#57caff}.welcome p.desc{font-size:13px;color:var(--muted);line-height:2;margin:0 auto;max-width:500px}
+.cards{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:26px}.cards button{background:#0d1a2b;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:#c8dbf1;font-size:11px;cursor:pointer}.cards button:hover{border-color:#40bfff}
+.messages{display:flex;flex-direction:column;gap:17px;padding-bottom:20px}.msg{display:flex;gap:10px;align-items:flex-start}.msg.user{flex-direction:row-reverse}.avatar{width:32px;height:32px;flex:0 0 32px;border-radius:11px;background:#12365f;color:#7beaff;display:grid;place-items:center;font-weight:800;font-size:12px}.msg.user .avatar{background:#243a58;color:#e4f2ff}.bubble{max-width:min(740px,calc(100% - 45px));padding:12px 15px;border:1px solid var(--line);background:#0d1727;border-radius:15px 4px 15px 15px;font-size:13px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}.msg.user .bubble{background:#123253;border-color:#24629b;border-radius:4px 15px 15px 15px}.typing{color:#9cb0c9}
+.composer-wrap{width:min(850px,calc(100% - 36px));margin:0 auto;padding:10px 0 18px}.composer{display:flex;align-items:flex-end;gap:9px;border:1px solid #245080;background:#0b1626;border-radius:17px;padding:10px;box-shadow:0 0 30px #147dd414}.composer:focus-within{border-color:#48cfff;box-shadow:0 0 25px #168dff22}textarea{flex:1;min-height:28px;max-height:145px;resize:none;border:0;outline:0;background:transparent;color:var(--text);padding:5px 7px;font-size:13px;line-height:1.8}textarea::placeholder{color:#7188a5}.send{width:39px;height:39px;border:0;border-radius:12px;background:linear-gradient(135deg,#55dfff,#2385ff);color:#041321;font-size:22px;font-weight:800;cursor:pointer}.send:disabled{opacity:.45;cursor:not-allowed}.hint{text-align:center;color:#647995;font-size:10px;margin:8px 0 0}.mobile{display:none}
+@media(max-width:760px){.side{position:fixed;z-index:5;right:0;top:0;bottom:0;transform:translateX(105%);transition:.2s;box-shadow:-20px 0 50px #0008}.side.open{transform:translateX(0)}.mobile{display:inline-block;background:none;border:0;color:white;font-size:21px}.top{padding:0 14px}.chat{padding:15px 13px}.welcome{padding-top:35px}.composer-wrap{width:calc(100% - 22px)}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="side" id="side">
+ <div class="brand"><div class="mark">N</div><div><b>Nova GPT</b><small>دستیار هوشمند تو</small></div></div>
+ <button class="new" id="newChat">＋ گفت‌وگوی جدید</button>
+ <div class="side-label">درباره نسخه آزمایشی</div>
+ <div class="side-note">گفت‌وگوی هوشمند چندزبانه<br>طراحی مشکی و آبی نئونی<br>تاریخچه فقط در همین نشست نمایش داده می‌شود.</div>
+ <div class="spacer"></div>
+ <div class="privacy">🔒 حریم خصوصی<br>متن پیام‌ها در این صفحه ذخیره دائمی نمی‌شود. برای کنترل سهمیه و جلوگیری از سوءاستفاده، سرور فقط شمارنده مصرف روزانه را نگه می‌دارد.</div>
+</aside>
+<main class="main">
+ <header class="top"><div><button class="mobile" id="menu" aria-label="منو">☰</button> <strong>گفت‌وگوی هوشمند</strong></div><div class="model"><i class="green"></i> Nova AI · آزمایشی</div></header>
+ <section class="chat">
+  <div class="welcome" id="welcome">
+   <div class="orb">N</div><p class="eyebrow">به دنیای هوش مصنوعی خوش آمدی</p>
+   <h1>سلام، من <span>Nova GPT</span> هستم.</h1>
+   <p class="desc">سؤالت را بنویس. می‌توانم در یادگیری، نوشتن، برنامه‌نویسی و موضوعات گوناگون کمکت کنم.</p>
+   <div class="cards">
+    <button data-prompt="هوش مصنوعی را ساده و با مثال توضیح بده.">✦ هوش مصنوعی چیست؟</button>
+    <button data-prompt="برای یادگیری برنامه‌نویسی یک نقشه راه بده.">⌘ یادگیری برنامه‌نویسی</button>
+    <button data-prompt="سه ایده جالب برای پروژه علمی پیشنهاد بده.">✧ ایده‌های خلاقانه</button>
+   </div>
+  </div>
+  <div class="messages" id="messages" aria-live="polite"></div>
+ </section>
+ <footer class="composer-wrap">
+  <form class="composer" id="form"><textarea id="input" rows="1" maxlength="6000" placeholder="پیامت را برای Nova GPT بنویس..." aria-label="پیام شما"></textarea><button class="send" id="send" type="submit" aria-label="ارسال">➤</button></form>
+  <p class="hint">Nova GPT ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کن.</p>
+ </footer>
+</main>
+</div>
+<script>
+/* آدرس API پس از انتشار Worker همین دامنه خواهد بود: /api/chat */
+const form=document.getElementById('form'),input=document.getElementById('input'),messages=document.getElementById('messages'),welcome=document.getElementById('welcome'),send=document.getElementById('send');
+let conversation=[],busy=false;
+function add(role,text,extra=''){const row=document.createElement('div');row.className='msg '+role+' '+extra;const av=document.createElement('div');av.className='avatar';av.textContent=role==='user'?'تو':'N';const b=document.createElement('div');b.className='bubble';b.textContent=text;row.append(av,b);messages.append(row);row.scrollIntoView({behavior:'smooth',block:'end'});return row}
+async function ask(text){text=text.trim();if(!text||busy)return;welcome.hidden=true;add('user',text);conversation.push({role:'user',content:text});input.value='';input.style.height='auto';busy=true;send.disabled=true;const wait=add('assistant','Nova GPT در حال فکر کردن است...','typing');
+try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:conversation})});const data=await r.json();wait.remove();if(!r.ok){add('assistant',data.error||'خطایی رخ داد.');conversation.pop();return}const reply=String(data.reply||'پاسخی دریافت نشد.');add('assistant',reply);conversation.push({role:'assistant',content:reply})}
+catch(e){wait.remove();add('assistant','سرور در دسترس نیست. ابتدا باید Worker هوش مصنوعی را راه‌اندازی کنیم.');conversation.pop()}
+finally{busy=false;send.disabled=false;input.focus()}}
+form.addEventListener('submit',e=>{e.preventDefault();ask(input.value)});
+input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,145)+'px'});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+document.getElementById('newChat').addEventListener('click',()=>{conversation=[];messages.replaceChildren();welcome.hidden=false;input.value='';document.getElementById('side').classList.remove('open');input.focus()});
+document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>ask(b.dataset.prompt)));
+document.getElementById('menu').addEventListener('click',()=>document.getElementById('side').classList.toggle('open'));
+window.addEventListener('beforeunload',()=>{conversation=[]});
+</script>
+</body>
+</html>
