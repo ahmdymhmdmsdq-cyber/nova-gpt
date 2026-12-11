@@ -4,409 +4,467 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080d18">
-<title>Nova GPT — هوش مصنوعی</title>
+<title>Nova GPT</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-
-:root{
- --bg:#080d18;--side:#0b1220;--panel:#101a2b;--panel2:#152238;
- --line:#223149;--text:#edf5ff;--muted:#91a4bd;
- --blue:#278cff;--cyan:#55dcff;--shadow:0 15px 50px #0005;
+:root {
+  --bg:#090d18; --panel:#111827; --panel2:#182235;
+  --text:#edf2ff; --muted:#9aa8bf; --accent:#8067ff;
+  --border:rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
-button,input,textarea{font:inherit}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Tahoma,Arial,sans-serif;height:100vh;overflow:hidden
+}
+button,input{font:inherit}
 button{cursor:pointer}
-.app{display:flex;min-height:100vh}
-.sidebar{width:275px;background:var(--side);border-left:1px solid var(--line);
- padding:20px 15px;display:flex;flex-direction:column;flex-shrink:0;
- transition:.25s;z-index:5}
-.brand{display:flex;align-items:center;gap:12px;padding:5px 6px 25px}
-.logo{width:45px;height:45px;border-radius:15px;
- background:linear-gradient(145deg,#1269d9,#58e3ff);
- display:grid;place-items:center;font-size:27px;font-weight:800;
- color:white;box-shadow:0 0 28px #168dff55}
-.brand-title{font-size:19px;font-weight:800}
-.brand-sub{font-size:10px;color:var(--muted)}
-.new-chat{width:100%;padding:12px;border:1px solid #28588b;
- border-radius:13px;background:#102641;color:white;text-align:right}
-.new-chat:hover{background:#173656;border-color:var(--cyan)}
-.side-heading{font-size:11px;color:#7188a5;margin:25px 7px 10px}
-.history{display:flex;flex-direction:column;gap:5px}
-.history-item{padding:10px;border-radius:10px;border:0;background:transparent;
- color:#bdcce0;text-align:right;font-size:12px;overflow:hidden;
- white-space:nowrap;text-overflow:ellipsis}
-.history-item:hover,.history-item.active{background:#15243a;color:white}
-.side-bottom{margin-top:auto}
-.account{border-top:1px solid var(--line);padding-top:15px}
-.account-button{width:100%;display:flex;align-items:center;gap:10px;
- background:transparent;border:0;color:var(--text);text-align:right;padding:8px}
-.account-avatar{width:36px;height:36px;border-radius:50%;
- background:linear-gradient(145deg,#176bcb,#43cde8);
- display:grid;place-items:center;font-weight:800}
-.account small{display:block;color:var(--muted);font-size:10px}
-.main{flex:1;min-width:0;display:flex;flex-direction:column;min-height:100vh}
-.topbar{height:68px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;padding:0 25px}
-.top-left,.top-right{display:flex;align-items:center;gap:12px}
-.top-title{font-weight:700;font-size:14px}
-.status{font-size:10px;color:#5ee0ad;background:#103027;
- padding:6px 10px;border-radius:30px}
-.icon-btn{width:38px;height:38px;border:1px solid var(--line);
- background:var(--panel);color:var(--text);border-radius:12px}
-.icon-btn:hover{border-color:var(--cyan)}
-.mobile-menu{display:none}
-.content{width:min(900px,100%);margin:auto;flex:1;padding:25px 22px;
- display:flex;flex-direction:column}
-.welcome{margin:auto;text-align:center;padding:35px 10px 55px}
-.orb{width:90px;height:90px;border-radius:29px;margin:0 auto 24px;
- display:grid;place-items:center;font-size:48px;font-weight:800;
- color:#8cecff;background:linear-gradient(145deg,#0d3e78,#10233d);
- border:1px solid #42cfff88;box-shadow:0 0 55px #168dff35}
-.eyebrow{color:var(--cyan);font-size:12px}
-h1{font-size:clamp(27px,5vw,42px);margin:10px 0}
-h1 span{background:linear-gradient(90deg,#51dfff,#398aff);
- color:transparent;background-clip:text}
-.description{font-size:13px;line-height:2;color:var(--muted);
- max-width:510px;margin:auto}
-.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
- gap:10px;max-width:570px;margin:28px auto 0}
-.suggestion{padding:14px;background:var(--panel);border:1px solid var(--line);
- border-radius:14px;color:#dceaff;text-align:right;font-size:12px}
-.suggestion:hover{border-color:#3aaeff;background:var(--panel2)}
-.messages{display:flex;flex-direction:column;gap:22px;padding-bottom:25px}
-.message{display:flex;gap:11px;align-items:flex-start}
-.message.user{flex-direction:row-reverse}
-.avatar{width:34px;height:34px;flex-shrink:0;border-radius:12px;
- display:grid;place-items:center;background:#12365c;color:#77e3ff;font-weight:800}
-.message.user .avatar{background:#253b57;color:white}
-.bubble{max-width:min(740px,calc(100% - 45px));padding:12px 16px;
- background:var(--panel);border:1px solid var(--line);
- border-radius:15px 4px 15px 15px;font-size:13px;line-height:2;
- white-space:pre-wrap;overflow-wrap:anywhere}
-.message.user .bubble{background:#123253;border-color:#245b8e;
- border-radius:4px 15px 15px 15px}
-.message-tools{display:flex;gap:7px;margin-top:7px}
-.message-tools button{background:transparent;border:0;color:var(--muted);
- font-size:11px;padding:4px}
-.message-tools button:hover{color:var(--cyan)}
-.typing{color:var(--muted)}
-.composer-area{width:min(850px,calc(100% - 35px));margin:0 auto;padding:10px 0 18px}
-.composer{display:flex;align-items:flex-end;gap:10px;
- background:var(--panel);border:1px solid #2a4c72;border-radius:19px;
- padding:11px;box-shadow:var(--shadow)}
-.composer:focus-within{border-color:var(--cyan);box-shadow:0 0 25px #168dff20}
-textarea{
- flex:1;
- width:100%;
- min-width:0;
- min-height:32px;
- max-height:150px;
- resize:none;
- direction:rtl;
- text-align:right;
- white-space:pre-wrap;
- overflow-wrap:break-word;
- word-break:normal;
- background:transparent;
- border:0;
- outline:0;
- color:var(--text);
- padding:6px;
- font-size:13px;
- line-height:1.8;
+.app{height:100vh;display:flex}
+.sidebar{
+  width:270px;background:#0d1422;border-left:1px solid var(--border);
+  padding:20px;display:flex;flex-direction:column;gap:18px
 }
-textarea::placeholder{color:#7188a5}
-.send{width:42px;height:42px;border:0;border-radius:13px;
- background:linear-gradient(135deg,#55dfff,#2787ff);
- color:#061425;font-size:21px;font-weight:800}
-.send:disabled{opacity:.4;cursor:not-allowed}
-.hint{text-align:center;color:#71839b;font-size:10px;margin:9px 0}
-.notice{font-size:11px;color:#e3b66d;text-align:center;margin:8px}
-body.light{--bg:#f3f6fb;--side:#fff;--panel:#fff;--panel2:#edf4fc;
- --line:#dce5f0;--text:#15243a;--muted:#687b94;--shadow:0 12px 35px #18345a12}
-body.light .new-chat{color:#17436d;background:#eaf4ff}
-body.light .suggestion{color:#243c59}
-body.light .message.user .bubble{color:#edf5ff}
-@media(max-width:760px){
- .sidebar{position:fixed;right:0;top:0;bottom:0;
- transform:translateX(110%);box-shadow:var(--shadow)}
- .sidebar.open{transform:translateX(0)}
- .mobile-menu{display:inline-block}
- .topbar{padding:0 12px;height:60px}
- .content{padding:15px 12px}
- .welcome{padding-top:30px}
- .composer-area{width:calc(100% - 20px)}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:bold}
+.logo{
+  width:42px;height:42px;border-radius:14px;
+  background:linear-gradient(135deg,#8d69ff,#27c9e8);
+  display:grid;place-items:center;font-size:23px
 }
-@media(max-width:430px){
- .suggestions{grid-template-columns:1fr}
- .orb{width:75px;height:75px}
- .top-title{font-size:12px}
+.new-chat,.side-button{
+  border:1px solid var(--border);background:var(--panel);
+  color:var(--text);padding:13px;border-radius:13px;text-align:right
+}
+.new-chat:hover,.side-button:hover{background:var(--panel2)}
+.section-title{color:var(--muted);font-size:12px;margin-top:8px}
+.history{overflow:auto;display:flex;flex-direction:column;gap:7px}
+.history-item{
+  padding:11px;border-radius:10px;color:#cbd5e1;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.history-item:hover,.history-item.active{background:var(--panel2)}
+.sidebar-bottom{margin-top:auto;display:grid;gap:9px}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.topbar{
+  height:70px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 25px
+}
+.topbar small{color:var(--muted)}
+.top-actions{display:flex;gap:9px}
+.icon-btn{
+  width:42px;height:42px;border:1px solid var(--border);
+  border-radius:13px;background:var(--panel);color:var(--text)
+}
+.chat{
+  flex:1;overflow:auto;padding:28px 18px;
+  width:100%;max-width:900px;margin:auto
+}
+.welcome{text-align:center;margin:12vh auto 30px}
+.welcome-logo{
+  width:76px;height:76px;border-radius:25px;margin:auto auto 20px;
+  background:linear-gradient(135deg,#8067ff,#22c7d8);
+  display:grid;place-items:center;font-size:36px;
+  box-shadow:0 10px 50px #8067ff33
+}
+.welcome h1{font-size:30px;margin:10px}
+.welcome p{color:var(--muted);line-height:2}
+.messages{display:flex;flex-direction:column;gap:18px}
+.message{display:flex;gap:12px;align-items:flex-start}
+.avatar{
+  width:35px;height:35px;flex-shrink:0;border-radius:12px;
+  display:grid;place-items:center;background:#27344b
+}
+.message.user .avatar{background:#5140a4}
+.bubble{
+  max-width:min(750px,90%);padding:14px 17px;border-radius:16px;
+  line-height:2;white-space:pre-wrap;overflow-wrap:anywhere
+}
+.message.assistant .bubble{background:#151f31;border:1px solid var(--border)}
+.message.user .bubble{background:#30265d}
+.composer-area{padding:12px 18px 22px}
+.composer{
+  max-width:850px;margin:auto;display:flex;align-items:center;gap:10px;
+  background:#141e30;border:1px solid var(--border);
+  padding:10px;border-radius:20px
+}
+.composer input{
+  flex:1;min-width:0;background:transparent;border:0;outline:0;
+  color:var(--text);padding:12px
+}
+.send,.voice-open{
+  border:0;border-radius:14px;color:white;padding:12px 17px;
+  background:linear-gradient(135deg,#8067ff,#5869e8)
+}
+.voice-open{background:#1c2940;border:1px solid #53658b}
+.note{text-align:center;color:#77869e;font-size:11px;margin-top:10px}
+.voice-screen{
+  display:none;position:fixed;inset:0;z-index:5;
+  background:radial-gradient(ellipse at 50% 35%,#25205b,#0a1020 65%);
+  align-items:center;justify-content:center;flex-direction:column;
+  padding:25px;text-align:center
+}
+.voice-screen.show{display:flex}
+.voice-top{position:absolute;top:22px;right:22px;left:22px;
+ display:flex;justify-content:space-between;align-items:center}
+.voice-orb{
+  width:190px;height:190px;border-radius:50%;margin:35px;
+  background:radial-gradient(circle at 35% 30%,#a99aff,#6450df 45%,#172a65);
+  box-shadow:0 0 65px #7764ff77, inset 0 0 35px #ffffff44;
+  animation:pulse 2.5s infinite
+}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 95px #7764ff99}}
+.voice-status{font-size:19px;margin:10px}
+.voice-transcript{color:#b7c3dc;min-height:55px;max-width:600px;line-height:2}
+.voice-controls{display:flex;gap:18px;margin-top:25px}
+.voice-control{
+  width:62px;height:62px;border-radius:50%;border:1px solid #ffffff33;
+  background:#263456;color:white;font-size:23px
+}
+.voice-control.end{background:#d84962}
+.modal{
+  display:none;position:fixed;inset:0;background:#0009;z-index:10;
+  align-items:center;justify-content:center;padding:20px
+}
+.modal.show{display:flex}
+.modal-card{
+  width:100%;max-width:420px;background:#131e30;border:1px solid var(--border);
+  border-radius:20px;padding:23px
+}
+.modal-card h2{margin-top:0}
+.modal-card label{display:block;margin:17px 0 8px;color:var(--muted)}
+.modal-card select{
+  width:100%;padding:12px;border-radius:10px;background:#202d43;
+  color:white;border:1px solid var(--border)
+}
+.modal-card button{margin-top:18px}
+@media(max-width:700px){
+ .sidebar{display:none}.topbar{padding:0 14px}
+ .chat{padding:18px 12px}.welcome h1{font-size:25px}
+ .composer-area{padding:10px}.composer{border-radius:16px}
+ .send{padding:12px}.voice-open{padding:12px}
 }
 </style>
 </head>
 <body>
 <div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">✦</div> Nova GPT</div>
+    <button class="new-chat" id="newChat">＋ گفتگوی جدید</button>
+    <div class="section-title">تاریخچه گفتگوها</div>
+    <div class="history" id="history"></div>
+    <div class="sidebar-bottom">
+      <button class="side-button" id="settingsBtn">⚙️ تنظیمات</button>
+      <button class="side-button" id="voiceSideBtn">🎙️ گفتگوی صوتی</button>
+    </div>
+  </aside>
 
-<aside class="sidebar" id="sidebar">
- <div class="brand">
-  <div class="logo">N</div>
-  <div>
-   <div class="brand-title">Nova GPT</div>
-   <div class="brand-sub">دستیار هوشمند چندزبانه</div>
+  <main class="main">
+    <header class="topbar">
+      <div><strong>Nova GPT</strong><br><small>دستیار هوشمند شما</small></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="mobileVoice" title="گفتگوی صوتی">🎙️</button>
+        <button class="icon-btn" id="topSettings" title="تنظیمات">⚙️</button>
+      </div>
+    </header>
+
+    <section class="chat" id="chat">
+      <div class="welcome" id="welcome">
+        <div class="welcome-logo">✦</div>
+        <h1>سلام! من Nova GPT هستم</h1>
+        <p>یک موضوع انتخاب کن یا هر چیزی که می‌خواهی بپرس.<br>می‌توانی با من صحبت هم بکنی.</p>
+      </div>
+      <div class="messages" id="messages"></div>
+    </section>
+
+    <div class="composer-area">
+      <div class="composer">
+        <input id="messageInput" placeholder="پیام خود را بنویس..." autocomplete="off">
+        <button class="voice-open" id="voiceBtn" title="گفتگوی صوتی">🎙️</button>
+        <button class="send" id="sendBtn">ارسال ↑</button>
+      </div>
+      <div class="note">Nova GPT ممکن است اشتباه کند؛ پاسخ‌های مهم را بررسی کن.</div>
+    </div>
+  </main>
+</div>
+
+<!-- صفحه مکالمه صوتی -->
+<div class="voice-screen" id="voiceScreen">
+  <div class="voice-top">
+    <strong>✦ Nova GPT Voice</strong>
+    <button class="icon-btn" id="closeVoice">✕</button>
   </div>
- </div>
-
- <button class="new-chat" id="newChat">＋ گفت‌وگوی جدید</button>
-
- <div class="side-heading">گفتگوهای اخیر</div>
- <div class="history" id="history">
-  <div class="history-item">هنوز گفتگویی ثبت نشده است</div>
- </div>
-
- <div class="side-bottom">
-  <div class="account">
-   <button class="account-button" id="accountButton">
-    <span class="account-avatar">N</span>
-    <span>
-     <strong>حساب کاربری</strong>
-     <small>ورود گوگل پس از راه‌اندازی فعال می‌شود</small>
-    </span>
-   </button>
+  <div class="voice-orb"></div>
+  <div class="voice-status" id="voiceStatus">برای صحبت، دکمه میکروفون را بزن</div>
+  <div class="voice-transcript" id="voiceTranscript">گفتگوی صوتی دوطرفه</div>
+  <div class="voice-controls">
+    <button class="voice-control" id="micBtn" title="شروع صحبت">🎙️</button>
+    <button class="voice-control end" id="endVoice" title="پایان گفتگو">✕</button>
   </div>
- </div>
-</aside>
+</div>
 
-<main class="main">
- <header class="topbar">
-  <div class="top-left">
-   <button class="icon-btn mobile-menu" id="menu">☰</button>
-   <div class="top-title">گفتگوی هوشمند</div>
-   <span class="status">● آنلاین بودن سرور بررسی نشده</span>
+<!-- تنظیمات -->
+<div class="modal" id="settingsModal">
+  <div class="modal-card">
+    <h2>⚙️ تنظیمات Nova GPT</h2>
+    <label for="language">زبان تشخیص گفتار</label>
+    <select id="language">
+      <option value="fa-IR">فارسی</option>
+      <option value="en-US">English</option>
+      <option value="ar-SA">العربية</option>
+    </select>
+    <label for="speechToggle">پخش صوتی پاسخ‌ها</label>
+    <select id="speechToggle">
+      <option value="on">فعال</option>
+      <option value="off">غیرفعال</option>
+    </select>
+    <button class="send" id="saveSettings">ذخیره تنظیمات</button>
+    <button class="side-button" id="closeSettings">بستن</button>
   </div>
-  <div class="top-right">
-   <button class="icon-btn" id="theme" title="تغییر ظاهر">☼</button>
-  </div>
- </header>
-
- <section class="content">
-  <div class="welcome" id="welcome">
-   <div class="orb">N</div>
-   <div class="eyebrow">به دنیای Nova GPT خوش آمدی</div>
-   <h1>سلام، من <span>Nova GPT</span> هستم.</h1>
-   <p class="description">
-    یک دستیار هوشمند برای یادگیری، برنامه‌نویسی،
-    نوشتن، تحقیق و پاسخ به پرسش‌های گوناگون.
-    چه کاری می‌توانم برایت انجام بدهم؟
-   </p>
-
-   <div class="suggestions">
-    <button class="suggestion" data-prompt="هوش مصنوعی چگونه کار می‌کند؟">
-     ✦ هوش مصنوعی چگونه کار می‌کند؟
-    </button>
-    <button class="suggestion" data-prompt="یک نقشه راه برای یادگیری برنامه‌نویسی بده.">
-     ⌘ یادگیری برنامه‌نویسی
-    </button>
-    <button class="suggestion" data-prompt="سه ایده جالب برای ساخت ربات پیشنهاد بده.">
-     ✧ ایده‌های رباتیک
-    </button>
-    <button class="suggestion" data-prompt="در یادگیری زبان انگلیسی کمکم کن.">
-     ◈ یادگیری زبان
-    </button>
-   </div>
-  </div>
-
-  <div class="messages" id="messages" aria-live="polite"></div>
- </section>
-
- <footer class="composer-area">
-  <form class="composer" id="form">
-   <textarea id="input" rows="1" maxlength="6000"
-    placeholder="پیامت را برای Nova GPT بنویس..."
-    aria-label="پیام"></textarea>
-   <button class="send" id="send" type="submit">➤</button>
-  </form>
-  <p class="hint">Nova GPT ممکن است اشتباه کند؛ اطلاعات مهم را بررسی کن.</p>
-  <p class="notice" id="notice"></p>
- </footer>
-</main>
 </div>
 
 <script>
-/* تنظیمات اتصال سرور:
-   پس از ساخت Worker، آدرس آن را اینجا قرار می‌دهیم.
-   نمونه: https://your-worker.workers.dev
-*/
-const API_BASE = "https://calm-mode-d4b9.ahmdymhmdmsdq.workers.dev";
+const API_URL = "https://calm-mode-d4b9.ahmdymhmdmsdq.workers.dev/api/chat";
 
-const form = document.getElementById("form");
-const input = document.getElementById("input");
-const messages = document.getElementById("messages");
-const welcome = document.getElementById("welcome");
-const send = document.getElementById("send");
-const notice = document.getElementById("notice");
-const historyBox = document.getElementById("history");
+const $ = id => document.getElementById(id);
+let conversations = JSON.parse(localStorage.getItem("nova_chats") || "[]");
+let currentId = null;
+let messages = [];
+let recognition = null;
+let voiceMode = false;
+let isSpeaking = false;
 
-let conversation = [];
-let chatTitles = [];
-let busy = false;
+let settings = JSON.parse(localStorage.getItem("nova_settings") || "{}");
+$("language").value = settings.language || "fa-IR";
+$("speechToggle").value = settings.speech || "on";
 
-function addMessage(role, text) {
- const row = document.createElement("div");
- row.className = "message " + role;
-
- const avatar = document.createElement("div");
- avatar.className = "avatar";
- avatar.textContent = role === "user" ? "تو" : "N";
-
- const body = document.createElement("div");
- const bubble = document.createElement("div");
- bubble.className = "bubble";
- bubble.textContent = text;
-
- body.appendChild(bubble);
-
- if (role === "assistant") {
-  const tools = document.createElement("div");
-  tools.className = "message-tools";
-
-  const copy = document.createElement("button");
-  copy.textContent = "کپی پاسخ";
-  copy.addEventListener("click", async () => {
-   try {
-    await navigator.clipboard.writeText(text);
-    copy.textContent = "کپی شد ✓";
-   } catch {
-    copy.textContent = "کپی ممکن نیست";
-   }
-  });
-
-  tools.appendChild(copy);
-  body.appendChild(tools);
- }
-
- row.append(avatar, body);
- messages.appendChild(row);
- row.scrollIntoView({behavior:"smooth",block:"end"});
- return row;
+function saveChats(){
+  localStorage.setItem("nova_chats", JSON.stringify(conversations));
 }
 
-function updateHistory(title) {
- if (!title) return;
- const item = document.createElement("button");
- item.className = "history-item";
- item.textContent = title.slice(0,45);
- item.title = title;
- item.addEventListener("click", () => {
-  notice.textContent = "این فهرست فعلاً فقط گفتگوی همین نشست را نشان می‌دهد.";
- });
- if (historyBox.firstElementChild &&
-     historyBox.firstElementChild.textContent.includes("هنوز گفتگویی")) {
-  historyBox.replaceChildren();
- }
- historyBox.prepend(item);
+function newChat(){
+  currentId = Date.now().toString();
+  messages = [];
+  conversations.unshift({
+    id:currentId,
+    title:"گفتگوی جدید",
+    messages:[]
+  });
+  saveChats();
+  renderMessages();
+  renderHistory();
 }
 
-async function ask(message) {
- message = message.trim();
- if (!message || busy) return;
-
- welcome.hidden = true;
- addMessage("user", message);
- conversation.push({role:"user",content:message});
-
- if (conversation.length === 1) {
-  updateHistory(message);
- }
-
- input.value = "";
- input.style.height = "auto";
- busy = true;
- send.disabled = true;
- notice.textContent = "";
-
- const waiting = addMessage("assistant","Nova GPT در حال آماده‌سازی پاسخ است...");
-
- try {
-  const response = await fetch(API_BASE + "/api/chat", {
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({messages:conversation})
+function renderHistory(){
+  $("history").innerHTML = "";
+  conversations.forEach(chat=>{
+    const item = document.createElement("div");
+    item.className = "history-item" + (chat.id===currentId ? " active":"");
+    item.textContent = "💬 " + chat.title;
+    item.onclick = ()=>loadChat(chat.id);
+    $("history").appendChild(item);
   });
+}
 
-  let data = {};
-  try { data = await response.json(); } catch {}
+function loadChat(id){
+  const chat = conversations.find(c=>c.id===id);
+  if(!chat) return;
+  currentId = id;
+  messages = [...chat.messages];
+  renderMessages();
+  renderHistory();
+}
 
-  waiting.remove();
+function renderMessages(){
+  $("messages").innerHTML = "";
+  $("welcome").style.display = messages.length ? "none":"block";
+  messages.forEach(m=>{
+    const wrap = document.createElement("div");
+    wrap.className = "message " + m.role;
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = m.role==="user" ? "👤":"✦";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = m.content;
+    wrap.append(avatar,bubble);
+    $("messages").appendChild(wrap);
+  });
+  $("chat").scrollTop = $("chat").scrollHeight;
+}
 
-  if (!response.ok) {
-   addMessage("assistant",data.error || "سرور پاسخ مناسبی نداد.");
-   conversation.pop();
-   return;
+function saveCurrent(){
+  let chat = conversations.find(c=>c.id===currentId);
+  if(!chat){
+    newChat();
+    chat = conversations.find(c=>c.id===currentId);
+  }
+  chat.messages = [...messages];
+  if(chat.title==="گفتگوی جدید" && messages.length){
+    chat.title = messages.find(m=>m.role==="user")?.content.slice(0,28) || "گفتگو";
+  }
+  saveChats();
+  renderHistory();
+}
+
+async function askNova(text){
+  if(!text.trim()) return;
+  if(!currentId) newChat();
+
+  messages.push({role:"user",content:text});
+  renderMessages();
+  saveCurrent();
+
+  const loading = document.createElement("div");
+  loading.className = "message assistant";
+  loading.id = "loading";
+  loading.innerHTML = '<div class="avatar">✦</div><div class="bubble">در حال فکر کردن... ⏳</div>';
+  $("messages").appendChild(loading);
+  $("chat").scrollTop = $("chat").scrollHeight;
+
+  try{
+    const response = await fetch(API_URL,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:messages.slice(-20)})
+    });
+    const data = await response.json();
+    if(!response.ok) throw new Error(data.error || "خطا در ارتباط با سرور");
+    if(typeof data.reply!=="string") throw new Error("پاسخ معتبر دریافت نشد.");
+
+    messages.push({role:"assistant",content:data.reply});
+    renderMessages();
+    saveCurrent();
+
+    if(voiceMode && settings.speech!=="off") speak(data.reply);
+  }catch(error){
+    messages.push({
+      role:"assistant",
+      content:"متأسفانه ارتباط با سرور مشکل پیدا کرد. لطفاً اینترنت و آدرس Worker را بررسی کن.\n"+error.message
+    });
+    renderMessages();
+    saveCurrent();
+    if(voiceMode) speak("ارتباط با سرور مشکل پیدا کرد.");
+  }finally{
+    $("loading")?.remove();
+  }
+}
+
+function sendText(){
+  const text = $("messageInput").value.trim();
+  if(!text) return;
+  $("messageInput").value = "";
+  askNova(text);
+}
+
+$("sendBtn").onclick = sendText;
+$("messageInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter") sendText();
+});
+$("newChat").onclick = newChat;
+
+function openVoice(){
+  voiceMode = true;
+  $("voiceScreen").classList.add("show");
+  $("voiceStatus").textContent = "برای صحبت، دکمه میکروفون را بزن";
+  $("voiceTranscript").textContent = "Nova GPT آماده شنیدن صدای تو است.";
+}
+
+function closeVoice(){
+  stopListening();
+  speechSynthesis.cancel();
+  voiceMode = false;
+  $("voiceScreen").classList.remove("show");
+}
+
+$("voiceBtn").onclick = openVoice;
+$("voiceSideBtn").onclick = openVoice;
+$("mobileVoice").onclick = openVoice;
+$("closeVoice").onclick = closeVoice;
+$("endVoice").onclick = closeVoice;
+
+function speak(text){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = settings.language || "fa-IR";
+  utterance.rate = 1;
+  utterance.pitch = 1;
+  utterance.onstart = ()=>{isSpeaking=true; $("voiceStatus").textContent="Nova GPT در حال صحبت است...";};
+  utterance.onend = ()=>{
+    isSpeaking=false;
+    if(voiceMode) $("voiceStatus").textContent="حالا نوبت تو است؛ صحبت کن.";
+  };
+  speechSynthesis.speak(utterance);
+}
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function startListening(){
+  if(!SpeechRecognition){
+    $("voiceStatus").textContent="تشخیص گفتار در این مرورگر پشتیبانی نمی‌شود. از Chrome یا Edge استفاده کن.";
+    return;
+  }
+  if(!recognition){
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = true;
   }
 
-  const reply = String(data.reply || "پاسخی دریافت نشد.");
-  addMessage("assistant",reply);
-  conversation.push({role:"assistant",content:reply});
-
- } catch (error) {
-  waiting.remove();
-  addMessage("assistant",
-   "ارتباط با سرور برقرار نشد. ابتدا باید سرور Nova GPT را راه‌اندازی و آدرس آن را تنظیم کنیم.");
-  conversation.pop();
- } finally {
-  busy = false;
-  send.disabled = false;
-  input.focus();
- }
+  recognition.lang = settings.language || "fa-IR";
+  recognition.onstart = ()=>{
+    $("voiceStatus").textContent="🎙️ دارم گوش می‌دهم...";
+    $("voiceTranscript").textContent="";
+  };
+  recognition.onresult = event=>{
+    let finalText = "";
+    let interim = "";
+    for(let i=event.resultIndex;i<event.results.length;i++){
+      if(event.results[i].isFinal) finalText += event.results[i][0].transcript;
+      else interim += event.results[i][0].transcript;
+    }
+    $("voiceTranscript").textContent = finalText || interim;
+    if(finalText.trim()){
+      $("voiceStatus").textContent="پیام دریافت شد؛ در حال آماده‌سازی پاسخ...";
+      askNova(finalText.trim());
+    }
+  };
+  recognition.onerror = event=>{
+    $("voiceStatus").textContent = "مشکل میکروفون یا تشخیص صدا: " + event.error;
+  };
+  recognition.onend = ()=>{
+    if(voiceMode && !isSpeaking) $("voiceStatus").textContent="برای صحبت دوباره، میکروفون را بزن.";
+  };
+  try{recognition.start();}
+  catch(e){$("voiceStatus").textContent="لطفاً چند لحظه صبر کن و دوباره تلاش کن.";}
 }
 
-form.addEventListener("submit", event => {
- event.preventDefault();
- ask(input.value);
-});
+function stopListening(){
+  if(recognition){
+    try{recognition.stop();}catch(e){}
+  }
+}
 
-input.addEventListener("input", () => {
- input.style.height = "auto";
- input.style.height = Math.min(input.scrollHeight,150) + "px";
-});
+$("micBtn").onclick = ()=>{
+  if(isSpeaking) speechSynthesis.cancel();
+  startListening();
+};
 
-input.addEventListener("keydown", event => {
- if (event.key === "Enter" && !event.shiftKey) {
-  event.preventDefault();
-  form.requestSubmit();
- }
-});
+$("settingsBtn").onclick = $("topSettings").onclick = ()=>{
+  $("settingsModal").classList.add("show");
+};
+$("closeSettings").onclick = ()=>$("settingsModal").classList.remove("show");
+$("saveSettings").onclick = ()=>{
+  settings.language = $("language").value;
+  settings.speech = $("speechToggle").value;
+  localStorage.setItem("nova_settings",JSON.stringify(settings));
+  $("settingsModal").classList.remove("show");
+};
 
-document.getElementById("newChat").addEventListener("click", () => {
- if (busy) return;
- conversation = [];
- messages.replaceChildren();
- welcome.hidden = false;
- input.value = "";
- notice.textContent = "";
- document.getElementById("sidebar").classList.remove("open");
- input.focus();
-});
-
-document.querySelectorAll("[data-prompt]").forEach(button => {
- button.addEventListener("click", () => ask(button.dataset.prompt));
-});
-
-document.getElementById("menu").addEventListener("click", () => {
- document.getElementById("sidebar").classList.toggle("open");
-});
-
-document.getElementById("theme").addEventListener("click", () => {
- document.body.classList.toggle("light");
-});
-
-document.getElementById("accountButton").addEventListener("click", () => {
- notice.textContent = "ورود با گوگل پس از راه‌اندازی سیستم حساب کاربری فعال خواهد شد.";
-});
-
+if(!conversations.length) newChat();
+else{
+  currentId = conversations[0].id;
+  messages = [...conversations[0].messages];
+  renderMessages();
+  renderHistory();
+}
 </script>
 </body>
 </html>
