@@ -340,8 +340,8 @@ async function loadConversations(){
 
 async function openConversation(id){
  currentConversationId = id;
- $("sidebar").classList.remove("open");
- $("welcome").classList.add("hidden");
+ if ($("sidebar")) $("sidebar").classList.remove("open");
+ if ($("welcome")) $("welcome").classList.add("hidden");
  messagesEl.innerHTML = "";
  setStatus("در حال بارگذاری گفتگو...");
  try{
